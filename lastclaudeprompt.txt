@@ -1,0 +1,126 @@
+SESSION: 2026-02-02 (continued)
+
+## What Was Done This Session
+
+### 1. Fixed Team Name Matching
+- Fixed "Los Angeles C" / "Los Angeles L" normalization issue
+- Updated `best_lines.py` to prioritize longer alias matches
+- Added sport parameter to `extract_participants_from_title()`
+- Updated `sports_config.py` with truncated name aliases
+
+### 2. Built Backend Service Layer
+- Created `services/database.py` - SQLAlchemy models for local dev
+- Created `services/scheduler.py` - APScheduler (every 8 hours)
+  - Now supports both SQLite (local) and Supabase (production)
+  - Auto-detects which to use based on env vars
+- Created `services/alerts.py` - Discord webhook alerts
+- Created `services/supabase_client.py` - Production database client
+- Created `run_service.py` - Entry point
+- Created `setup.py` - Setup verification script
+
+### 3. Designed Full Stack Architecture
+- Chose Supabase for auth, database, and real-time
+- Chose Next.js for frontend
+- Chose Railway for backend hosting
+- Chose Vercel for frontend hosting
+
+### 4. Created Supabase Database Schema
+- `supabase/migrations/001_initial_schema.sql`
+- Tables: profiles, notification_settings, sports, platforms, events, odds, arbitrage_opportunities, scan_logs
+- Row Level Security enabled
+- Real-time enabled on odds, events, arbs tables
+
+### 5. Created Next.js Frontend Structure
+- Landing page with feature highlights
+- Login/signup pages with Supabase Auth
+- Dashboard with sport tabs and odds display
+- Real-time subscription to odds changes
+- Auth middleware for protected routes
+
+### 6. Created Comprehensive Documentation
+- `docs/DOCUMENTATION.md` - Full technical documentation (700+ lines)
+- Architecture diagrams
+- Database schema with ERD
+- Data flow explanations
+- Deployment guide
+- Development roadmap
+
+### 7. Verified Backend Working
+- Setup script verifies environment
+- Scanner successfully fetches from Kalshi, Polymarket, Odds API
+- Data stored in local SQLite
+- 17 arbitrage opportunities detected in latest scan
+- API credits: 482 remaining
+
+## Current Status
+
+### Working:
+- Backend scraper (all 3 sources)
+- Team name normalization
+- Arbitrage detection
+- Local SQLite storage
+- Setup verification script
+- Scheduler (8-hour intervals)
+
+### Needs Setup:
+- Discord webhook (for alerts)
+- Supabase project (for production)
+- Node.js v20+ (for frontend)
+
+### Not Yet Tested:
+- Supabase integration (need to create project)
+- Frontend (need Node.js upgrade)
+- Real-time WebSocket updates
+
+## Next Steps
+
+### Immediate:
+1. Create Supabase project at https://supabase.com
+2. Run migration: `supabase/migrations/001_initial_schema.sql`
+3. Add to .env:
+   - SUPABASE_URL
+   - SUPABASE_SERVICE_KEY
+4. Test backend → Supabase writes
+5. Upgrade Node.js to v20+
+6. `cd frontend && npm install && npm run dev`
+
+### Optional:
+- Set up Discord webhook for alerts
+- Deploy backend to Railway
+- Deploy frontend to Vercel
+
+## Key Commands
+
+```bash
+# Check setup
+python setup.py
+
+# Run single scan
+python run_service.py --once
+
+# Start scheduler (every 8 hours)
+python run_service.py
+
+# Test Discord alerts
+python run_service.py --test-alert
+
+# Frontend (need Node 20+)
+cd frontend && npm install && npm run dev
+```
+
+## File Changes This Session
+
+Created:
+- setup.py
+- services/supabase_client.py
+- docs/DOCUMENTATION.md
+- supabase/migrations/001_initial_schema.sql
+- frontend/ (entire directory structure)
+
+Modified:
+- services/scheduler.py (added Supabase support)
+- config.py (added new env vars)
+- requirements.txt (added supabase)
+- .env.example (added Supabase vars)
+- best_lines.py (fixed normalization)
+- sports_config.py (added LA team aliases)
